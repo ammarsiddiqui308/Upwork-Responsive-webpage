@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Upwork Page</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.5;
+    }
+
+    /* Navbar */
+    .parent-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 20px;
+      background: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      flex-wrap: wrap;
+    }
+    .link-img {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+    .upwork-logo {
+      width: 100px;
+    }
+    a {
+      text-decoration: none;
+      color: #222;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    a:hover, span:hover {
+      color: #14a800;
+    }
+    .button-sec {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    button {
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:nth-child(2) {
+      background: #14a800;
+      color: white;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      margin: 20px auto;
+      max-width: 1200px;
+    }
+    .hero-image {
+      width: 100%;
+      border-radius: 15px;
+    }
+    .hero-text {
+      position: absolute;
+      top: 20%;
+      left: 10%;
+      color: white;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.6);
+    }
+    .hero-text h1 {
+      font-size: 2.5rem;
+    }
+    .hero-text p {
+      font-size: 1.2rem;
+    }
+
+    /* Skills */
+    .skills-section {
+      padding: 50px 20px;
+      background: #f9f9f9;
+      text-align: center;
+    }
+    .skills-section h2 {
+      font-size: 28px;
+      margin-bottom: 30px;
+    }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+    .skill-box {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      transition: 0.3s;
+      text-align: center;
+    }
+    .skill-box:hover {
+      border-top: 3px solid #000;
+      border-bottom: 3px solid #14a800;
+      transform: translateY(-3px);
+    }
+    .skill-box .material-icons {
+      font-size: 36px;
+      color: #14a800;
+      margin-bottom: 10px;
+    }
+
+    /* How it Works */
+    .how-it-works {
+      padding: 60px 20px;
+      background: #f3f3f3;
+      text-align: center;
+    }
+    .top-row {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 15px;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+    .top-row h2 {
+      font-size: 28px;
+    }
+    .main-button button {
+      border: 2px solid #14a800;
+      background: white;
+      color: #14a800;
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .main-button button:hover {
+      background: #14a800;
+      color: white;
+    }
+    .card-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+    .info-card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      flex: 1 1 250px;
+      max-width: 300px;
+      padding: 15px;
+      text-align: center;
+    }
+    .info-card img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    /* Talent */
+    .talent-section {
+      padding: 60px 20px;
+      background: #f7f7f7;
+      text-align: center;
+    }
+    .talent-section h2 {
+      font-size: 28px;
+      margin-bottom: 40px;
+    }
+    .talent-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      max-width: 1100px;
+      margin: auto;
+    }
+    .talent-card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      padding: 20px;
+      transition: 0.3s;
+      text-align: center;
+    }
+    .talent-card:hover {
+      transform: translateY(-5px);
+    }
+    .talent-header {
+      position: relative;
+      margin-bottom: 15px;
+    }
+    .talent-header img {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #14a800;
+    }
+    .hourly-rate {
+      position: absolute;
+      top: -5px;
+      right: 15px;
+      background: #eee;
+      padding: 4px 10px;
+      border-radius: 15px;
+      font-size: 12px;
+    }
+    .talent-card h3 {
+      font-size: 18px;
+      margin-bottom: 5px;
+    }
+    .profession {
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 10px;
+    }
+    .rating {
+      color: #14a800;
+      margin-bottom: 10px;
+    }
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 15px;
+    }
+    .tag {
+      background: #eee;
+      padding: 5px 10px;
+      border-radius: 15px;
+      font-size: 12px;
+    }
+    .see-more-btn {
+      background: #14a800;
+      color: #fff;
+      padding: 8px 16px;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .see-more-btn:hover {
+      background: #0c8a00;
+    }
+
+    footer {
+      background: #001e00;
+      color: #fff;
+      padding: 40px 20px;
+    }
+
+    .footer-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .footer-col h4 {
+      margin-bottom: 15px;
+      font-size: 16px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 10px;
+    }
+
+    .footer-col ul li a {
+      color: #ccc;
+      text-decoration: none;
+      font-size: 14px;
+      transition: color 0.3s;
+    }
+
+    .footer-col ul li a:hover {
+      color: #1dbf73;
+    }
+
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 40px auto 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      padding-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      font-size: 14px;
+    }
+
+    .social-icons a {
+      color: #ccc;
+      margin-right: 15px;
+      font-size: 18px;
+      transition: color 0.3s;
+    }
+
+    .social-icons a:hover {
+      color: #1dbf73;
+    }
+
+    @media (max-width: 768px) {
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+      }
+    }   footer {
+      background: #001e00;
+      color: #fff;
+      padding: 40px 20px;
+    }
+
+    .footer-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .footer-col h4 {
+      margin-bottom: 15px;
+      font-size: 16px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 10px;
+    }
+
+    .footer-col ul li a {
+      color: #ccc;
+      text-decoration: none;
+      font-size: 14px;
+      transition: color 0.3s;
+    }
+
+    .footer-col ul li a:hover {
+      color: #1dbf73;
+    }
+
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 40px auto 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      padding-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      font-size: 14px;
+    }
+
+    .social-icons a {
+      color: #ccc;
+      margin-right: 15px;
+      font-size: 18px;
+      transition: color 0.3s;
+    }
+
+    .social-icons a:hover {
+      color: #1dbf73;
+    }
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    /* Mobile adjustments */
+    @media (max-width: 768px) {
+      .hero-text {
+        top: 10%;
+        left: 5%;
+      }
+      .hero-text h1 {
+        font-size: 1.8rem;
+      }
+      .hero-text p {
+        font-size: 1rem;
+      }
+    }
+    @media (max-width: 480px) {
+      .hero-text {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        text-align: center;
+        width: 90%;
+      }
+      .hero-text h1 {
+        font-size: 1.5rem;
+      }
+      .hero-text p {
+        font-size: 0.9rem;
+      }
+      .link-img {
+        justify-content: center;
+      }
+      .button-sec {
+        justify-content: center;
+      }
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg bg-body-tertiary">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">Navbar</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="#">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#">Link</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Dropdown
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="#">Action</a></li>
+              <li><a class="dropdown-item" href="#">Another action</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="#">Something else here</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+          </li>
+        </ul>
+        <form class="d-flex" role="search">
+          <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
+          <button class="btn btn-outline-success" type="submit">Search</button>
+        </form>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <img src="Assets/background-img.jpeg" alt="Freelancing Work" class="hero-image">
+    <div class="hero-text">
+      <h1>Work Your Way</h1>
+      <p>Find talent, work, and build your business.</p>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section class="skills-section">
+    <h2>Explore the millions of pros</h2>
+    <div class="skills-grid">
+      <div class="skill-box"><span class="material-icons">code</span><p>Web Development</p></div>
+      <div class="skill-box"><span class="material-icons">brush</span><p>Graphic Design</p></div>
+      <div class="skill-box"><span class="material-icons">edit</span><p>Content Writing</p></div>
+      <div class="skill-box"><span class="material-icons">keyboard</span><p>Data Entry</p></div>
+      <div class="skill-box"><span class="material-icons">campaign</span><p>Digital Marketing</p></div>
+      <div class="skill-box"><span class="material-icons">search</span><p>SEO</p></div>
+      <div class="skill-box"><span class="material-icons">smartphone</span><p>Mobile App Dev</p></div>
+      <div class="skill-box"><span class="material-icons">video_call</span><p>Video Editing</p></div>
+      <div class="skill-box"><span class="material-icons">headset_mic</span><p>Customer Support</p></div>
+      <div class="skill-box"><span class="material-icons">design_services</span><p>UI/UX Design</p></div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="how-it-works">
+    <div class="top-row">
+      <h2>How it works</h2>
+      <div class="main-button">
+        <button>I'm Hiring</button>
+        <button>I'm Finding</button>
+      </div>
+    </div>
+    <div class="card-row">
+      <div class="info-card">
+        <img src="Assets/background-img.jpeg" alt="Posting Job">
+        <p>Posting jobs is always free</p>
+      </div>
+      <div class="info-card">
+        <img src="Assets/Hiring.webp" alt="Get Proposals">
+        <p>Get proposals and hire</p>
+      </div>
+      <div class="info-card">
+        <img src="Assets/card-3.jpeg" alt="Pay When Done">
+        <p>Pay when work is done</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Talent -->
+  <section class="talent-section">
+    <h2>Browse talent by category</h2>
+    <div class="talent-grid">
+      <div class="talent-card">
+        <div class="talent-header">
+          <img src="Assets/46da57e9-ce88-4707-8de4-46d1e1156c83.jpeg" alt="Deborah M.">
+          <span class="hourly-rate">$50/hr</span>
+        </div>
+        <h3>Deborah M.</h3>
+        <p class="profession">Recruiter • Researcher • Writer • Educator</p>
+        <div class="rating"><i class="fas fa-star"></i><span>4.6/5 (31 jobs)</span></div>
+        <div class="skill-tags"><span class="tag">Recruiting</span><span class="tag">Administrative Support</span></div>
+        <button class="see-more-btn">See more</button>
+      </div>
+
+      <div class="talent-card">
+        <div class="talent-header">
+          <img src="Assets/Hiring.webp" alt="Alia B.">
+          <span class="hourly-rate">$50/hr</span>
+        </div>
+        <h3>Alia B.</h3>
+        <p class="profession">Executive • Operations • Project Management</p>
+        <div class="rating"><i class="fas fa-star"></i><span>5.0/5 (14 jobs)</span></div>
+        <div class="skill-tags"><span class="tag">Healthcare</span><span class="tag">Startup Company</span></div>
+        <button class="see-more-btn">See more</button>
+      </div>
+
+      <div class="talent-card">
+        <div class="talent-header">
+          <img src="Assets/card-3.jpeg" alt="Allie P.">
+          <span class="hourly-rate">$30/hr</span>
+        </div>
+        <h3>Allie P.</h3>
+        <p class="profession">Copyeditor • Proofreader • Copywriter</p>
+        <div class="rating"><i class="fas fa-star"></i><span>5.0/5 (9 jobs)</span></div>
+        <div class="skill-tags"><span class="tag">Book Editing</span><span class="tag">Microsoft Word</span></div>
+        <button class="see-more-btn">See more</button>
+      </div>
+
+      <div class="talent-card">
+        <div class="talent-header">
+          <img src="Assets/background-img.jpeg" alt="Dinusha K.">
+          <span class="hourly-rate">$98/hr</span>
+        </div>
+        <h3>Dinusha K.</h3>
+        <p class="profession">Creative Designer • Branding Expert</p>
+        <div class="rating"><i class="fas fa-star"></i><span>5.0/5 (367 jobs)</span></div>
+        <div class="skill-tags"><span class="tag">Brand Identity</span><span class="tag">Guidelines</span></div>
+        <button class="see-more-btn">See more</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-container">
+      <div class="footer-col">
+        <h4>For Clients</h4>
+        <ul>
+          <li><a href="#">How to Hire</a></li>
+          <li><a href="#">Talent Marketplace</a></li>
+          <li><a href="#">Project Catalog</a></li>
+          <li><a href="#">Enterprise</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>For Talent</h4>
+        <ul>
+          <li><a href="#">How to Find Work</a></li>
+          <li><a href="#">Direct Contracts</a></li>
+          <li><a href="#">Freelance Jobs</a></li>
+          <li><a href="#">Community</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#">Help & Support</a></li>
+          <li><a href="#">Success Stories</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Affiliate Program</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 Upwork Clone. All rights reserved.</p>
+      <div class="social-icons">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+      </div>
+    </div>
+  </footer>
+
+
+
+</body>
+</html>

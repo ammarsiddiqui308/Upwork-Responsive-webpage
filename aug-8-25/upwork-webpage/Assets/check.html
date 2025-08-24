@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<body>
+<style>
+
+.skills-section {
+  text-align: center;
+  padding: 50px 20px;
+  background-color: #f9f9f9;
+}
+
+.skills-section h2 {
+  font-size: 40px;
+  margin-left: -705px;
+  color: #222;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.skill-box {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 20px;
+  height: 150px;
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.05);
+  border: 2px solid transparent;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  position: relative;
+
+}
+
+.skill-box:hover {
+  border-top: 4px solid #22980d;
+  border-bottom: 4px solid #22980d;
+  border-left: 4px solid #000;
+  border-right: 4px solid #000;
+  
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);}
+
+.skill-box .material-icons {
+  font-size: 48px;
+  color: #14a800;
+}
+
+.skill-box p {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  color: #333;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</style>
+
+<!-- Add this in your <head> to load Material Icons -->
+
+  <section class="skills-section">
+    <h2>Explore the millions of pros</h2>
+    <div class="skills-grid">
+      <div class="skill-box">
+        <span class="material-icons">code</span>
+        <p>Web Development</p>
+      </div>
+      <div class="skill-box">
+        <span class="material-icons">brush</span>
+        <p>Graphic Design</p>
+      </div>
+      <div class="skill-box">
+        <span class="material-icons">edit</span>
+        <p>Content Writing</p>
+      </div>
+      <div class="skill-box">
+        <span class="material-icons">keyboard</span>
+        <p>Data Entry</p>
+      </div>
+      <div class="skill-box">
+        <span class="material-icons">campaign</span>
+        <p>Digital Marketing</p>
+      </div>
+      <div class="skill-box">
+        <span class="material-icons">search</span>
+        <p>SEO</p>
+      </div>
+      <div class="skill-box">
+        <span class="material-icons">smartphone</span>
+        <p>Mobile App Dev</p>
+      </div>
+      <div class="skill-box">
+        <span class="material-icons">video_call</span>
+        <p>Video Editing</p>
+      </div>
+      <div class="skill-box">
+        <span class="material-icons">headset_mic</span>
+        <p>Customer Support</p>
+      </div>
+      <div class="skill-box">
+        <span class="material-icons">design_services</span>
+        <p>UI/UX Design</p>
+      </div>
+    </div>
+  </section>
+  
+  
+</body>
+</html>
